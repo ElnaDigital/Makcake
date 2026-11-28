@@ -11,8 +11,8 @@
  * 6. Web Push Notifications for live order status & Bole Kitchen updates.
  */
 
-const CACHE_NAME = 'mak-cake-pwa-v3.61';
-const ADMIN_CACHE_NAME = 'mak-cake-admin-v3.61';
+const CACHE_NAME = 'mak-cake-pwa-v3.62';
+const ADMIN_CACHE_NAME = 'mak-cake-admin-v3.62';
 const VALID_CACHES = [CACHE_NAME, ADMIN_CACHE_NAME];
 
 // Customer-only & shared app shell (admin.html, dual.html, and js/admin.js are intentionally excluded)
@@ -31,7 +31,7 @@ const APP_SHELL = [
   './js/firebase-config.js?v=14.1',
   './js/firebase-service.js?v=19.5',
   './js/shared.js?v=33',
-  './js/app.js?v=19'
+  './js/app.js?v=20'
 ];
 
 function isAdminAsset(url) {
@@ -85,9 +85,9 @@ self.addEventListener('fetch', (event) => {
 
   const targetCache = isAdminAsset(url) ? ADMIN_CACHE_NAME : CACHE_NAME;
 
-  // 1. HTML Navigation Requests (Pages): Network-First with Cache Fallback
-  // Guarantees new updates pushed to GitHub appear instantly on page reload.
-  if (req.mode === 'navigate' || req.headers.get('accept')?.includes('text/html')) {
+  // 1. HTML, JS, and CSS Requests: Network-First with Cache Fallback
+  // Guarantees new updates pushed to GitHub appear immediately on page reload.
+  if (req.mode === 'navigate' || req.headers.get('accept')?.includes('text/html') || url.pathname.endsWith('.js') || url.pathname.endsWith('.css')) {
     event.respondWith(
       fetch(req)
         .then((networkRes) => {
@@ -98,11 +98,12 @@ self.addEventListener('fetch', (event) => {
           return networkRes;
         })
         .catch(() => {
-          // If offline or network unavailable, serve cached HTML
           return caches.match(req).then((cachedRes) => {
             if (cachedRes) return cachedRes;
-            const fallbackPath = url.pathname.includes('admin') ? './admin.html' : './index.html';
-            return caches.match(fallbackPath);
+            if (req.mode === 'navigate' || req.headers.get('accept')?.includes('text/html')) {
+              const fallbackPath = url.pathname.includes('admin') ? './admin.html' : './index.html';
+              return caches.match(fallbackPath);
+            }
           });
         })
     );

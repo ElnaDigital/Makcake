@@ -103,7 +103,7 @@ const HERO_SLIDES=[{top:"Make Every Moment",script:"Sweeter",sub:"Premium cakes 
           </div>
         </div>
       `,s.classList.remove("hidden")}function renderHomePopular(){const e=document.getElementById("home-grid-heading"),t=document.getElementById("home-popular-grid");if(!t)return;activeHomeCat==="Extra Decorations"&&typeof hasPackageFeature=="function"&&!hasPackageFeature("decorations")&&(activeHomeCat="All Cakes");let s=state.cakes;if(homeSearch){const r=homeSearch.toLowerCase();s=state.cakes.filter(n=>(n.name||"").toLowerCase().includes(r)||(n.desc||"").toLowerCase().includes(r)||(n.category||"").toLowerCase().includes(r)),e&&(e.textContent=`Search Results (${s.length})`)}else if(activeHomeCat==="Extra Decorations"){const r=state.decorations.filter(i=>!homeSearch||i.name.toLowerCase().includes(homeSearch.toLowerCase())||i.category.toLowerCase().includes(homeSearch.toLowerCase()));e&&(e.textContent=`Extra Decorations (${r.length})`);const n=getDecorationTotals();if(!r.length){t.innerHTML='<div class="col-span-full bg-white rounded-[22px] p-6 text-center text-xs text-ink-muted shadow-rose">No decorations found.</div>';return}const a=renderCustomerDecorationsByColor(r),o=n.count>0?`
-          <div class="col-span-2 sticky bottom-2 z-20 bg-white rounded-2xl p-3 shadow-rose-lg border border-blush-200 flex items-center justify-between gap-2 mt-2 animate-scaleIn">
+          <div style="grid-column: 1 / -1;" class="col-span-2 sticky bottom-2 z-20 bg-white rounded-2xl p-3 shadow-rose-lg border border-blush-200 flex items-center justify-between gap-2 mt-2 animate-scaleIn">
             <div class="min-w-0 flex items-center gap-2">
               <button onclick="clearDecSelections()" title="Cancel &amp; Clear Selection" class="w-7 h-7 rounded-full bg-blush-100 hover:bg-rose-100 text-ink-muted hover:text-berry flex items-center justify-center font-bold text-xs active:scale-90 transition-all shrink-0">
                 <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -174,7 +174,7 @@ const HERO_SLIDES=[{top:"Make Every Moment",script:"Sweeter",sub:"Premium cakes 
               </div>
             </div>
           `}).join("");a.push(`
-          <div class="col-span-full rounded-[22px] p-2.5 sm:p-3.5 space-y-2.5" style="background:${u.bg}; border:1.5px solid ${u.border};">
+          <div class="col-span-full rounded-[22px] p-2.5 sm:p-3.5 space-y-2.5" style="grid-column: 1 / -1; background:${u.bg}; border:1.5px solid ${u.border};">
             <div class="flex items-center justify-between gap-2 px-1">
               <div class="flex items-center gap-2 min-w-0">
                 <div class="w-7 h-7 rounded-full flex items-center justify-center shadow-2xs shrink-0 text-white" style="background:${u.badgeBg};">
@@ -196,7 +196,7 @@ const HERO_SLIDES=[{top:"Make Every Moment",script:"Sweeter",sub:"Premium cakes 
               ${getLuxurySvg(o.svgKey,"w-3.5 h-3.5 shrink-0 inline-block mr-1 "+(i?"text-white":"text-berry"))} <span>${o.name||o.id}</span> <span class="text-[10px] opacity-75">(${getCategoryCount(o.id)})</span>
             </button>
           `}).join("")}if(menuCat==="Extra Decorations"){const a=document.getElementById("menu-cakes-grid"),o=menuSearch.trim().toLowerCase(),i=state.decorations.filter(h=>!o||h.name.toLowerCase().includes(o)||h.category.toLowerCase().includes(o)||h.desc&&h.desc.toLowerCase().includes(o)),l=getDecorationTotals(),u=document.getElementById("menu-count-label");if(u&&(u.textContent=`Showing ${i.length} celebration decorations across ${DECORATION_CATEGORIES.length} categories`),a){if(!i.length){a.innerHTML=`<div class="col-span-full bg-white rounded-[20px] p-6 text-center text-xs text-ink-muted shadow-rose">No decorations match "${menuSearch}".</div>`;return}const h=renderCustomerDecorationsByColor(i),b=l.count>0?`
-            <div class="col-span-2 sticky bottom-2 z-20 bg-white rounded-2xl p-3 shadow-rose-lg border border-blush-200 flex items-center justify-between gap-2 mt-2 animate-scaleIn">
+            <div style="grid-column: 1 / -1;" class="col-span-2 sticky bottom-2 z-20 bg-white rounded-2xl p-3 shadow-rose-lg border border-blush-200 flex items-center justify-between gap-2 mt-2 animate-scaleIn">
               <div class="min-w-0 flex items-center gap-2">
                 <button onclick="clearDecSelections()" title="Cancel &amp; Clear Selection" class="w-7 h-7 rounded-full bg-blush-100 hover:bg-rose-100 text-ink-muted hover:text-berry flex items-center justify-center font-bold text-xs active:scale-90 transition-all shrink-0">
                   <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>

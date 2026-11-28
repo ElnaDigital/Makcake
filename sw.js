@@ -11,8 +11,8 @@
  * 6. Web Push Notifications for live order status & Bole Kitchen updates.
  */
 
-const CACHE_NAME = 'mak-cake-pwa-v3.65';
-const ADMIN_CACHE_NAME = 'mak-cake-admin-v3.65';
+const CACHE_NAME = 'mak-cake-pwa-v3.66';
+const ADMIN_CACHE_NAME = 'mak-cake-admin-v3.66';
 const VALID_CACHES = [CACHE_NAME, ADMIN_CACHE_NAME];
 
 // Customer-only & shared app shell (admin.html, dual.html, and js/admin.js are intentionally excluded)
@@ -31,7 +31,7 @@ const APP_SHELL = [
   './js/firebase-config.js?v=14.1',
   './js/firebase-service.js?v=19.5',
   './js/shared.js?v=33',
-  './js/app.js?v=23'
+  './js/app.js?v=24'
 ];
 
 function isAdminAsset(url) {

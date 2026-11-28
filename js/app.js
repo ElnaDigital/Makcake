@@ -137,7 +137,7 @@ const HERO_SLIDES=[{top:"Make Every Moment",script:"Sweeter",sub:"Premium cakes 
             </div>
           </button>
         `}).join("")}function selectMenuCategory(e){menuCat=e,renderMenuTab()}function renderCustomerDecorationsByColor(e){const t=[{bg:"#fff1f5",border:"#fecdd3",badgeBg:"#be185d",text:"#9d174d",soft:"#ffe4e6"},{bg:"#f5f3ff",border:"#ddd6fe",badgeBg:"#6d28d9",text:"#5b21b6",soft:"#ede9fe"},{bg:"#f0f9ff",border:"#bae6fd",badgeBg:"#0369a1",text:"#075985",soft:"#e0f2fe"},{bg:"#fffbeb",border:"#fde68a",badgeBg:"#b45309",text:"#92400e",soft:"#fef3c7"},{bg:"#ecfdf5",border:"#a7f3d0",badgeBg:"#047857",text:"#065f46",soft:"#d1fae5"},{bg:"#fdf2f8",border:"#fbcfe8",badgeBg:"#a21caf",text:"#86198f",soft:"#fae8ff"}],s=typeof getDecorationCategories=="function"?getDecorationCategories():DECORATION_CATEGORIES,r=new Map;s.forEach(o=>r.set(o.id,{meta:o,items:[]})),e.forEach(o=>{const i=o.category||"Other Decorations";r.has(i)||r.set(i,{meta:{id:i,svgKey:"sparkles"},items:[]}),r.get(i).items.push(o)});let n=0;const a=[];return r.forEach(({meta:o,items:i},l)=>{if(!i.length)return;const u=t[n%t.length];n+=1;const h=i.map((b,c)=>{const m=state.decSelections&&state.decSelections[b.id]||0,d=b.inStock!==!1,p=String(b.id).replace(/'/g,"\\'");return`
-            <div onclick="handleDecCardClick('${p}', event)" class="cake-card-animate transition-all rounded-[20px] p-2.5 flex flex-col justify-between h-[218px] ${d?m>0?"bg-white border-2 border-berry ring-2 ring-berry/30 shadow-rose-sm cursor-pointer":"bg-white border border-white shadow-rose-sm cursor-pointer":"bg-blush-50/70 border border-blush-200 opacity-75 grayscale-[0.25] cursor-not-allowed"}" style="animation-delay: ${c*20}ms">
+            <div onclick="handleDecCardClick('${p}', event)" class="cake-card-animate transition-all rounded-[20px] p-2.5 flex flex-col justify-between min-h-[210px] h-full ${d?m>0?"bg-white border-2 border-berry ring-2 ring-berry/30 shadow-rose-sm cursor-pointer":"bg-white border border-white shadow-rose-sm cursor-pointer":"bg-blush-50/70 border border-blush-200 opacity-75 grayscale-[0.25] cursor-not-allowed"}" style="animation-delay: ${c*20}ms">
               <div class="relative h-28 rounded-[14px] overflow-hidden bg-blush-100 shrink-0 group">
                 <img loading="lazy" decoding="async" width="180" height="120" src="${b.img||SVG_CAKE_FALLBACK}" alt="${b.name}" class="w-full h-full object-cover transition-transform group-hover:scale-105" onerror="this.onerror=null; this.src=SVG_CAKE_FALLBACK;" />
                 <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[8.5px] font-black shadow-2xs truncate max-w-[70%]" style="background:${u.soft}; color:${u.text};">${b.category}</span>
@@ -156,7 +156,7 @@ const HERO_SLIDES=[{top:"Make Every Moment",script:"Sweeter",sub:"Premium cakes 
               </div>
               <div class="p-1 flex flex-col justify-between flex-1 mt-1">
                 <div class="font-extrabold text-[11.5px] text-ink line-clamp-1 leading-snug" title="${b.name}">${b.name}</div>
-                <div class="flex items-center justify-between pt-1.5 border-t border-blush-100 gap-1">
+                <div class="flex flex-wrap items-center justify-between pt-1.5 border-t border-blush-100 gap-1">
                   <div class="shrink-0">
                     <span class="font-black text-xs text-berry whitespace-nowrap">${fmtETB(b.price)}</span>
                     ${d?"":'<div class="text-[9px] font-bold text-ink-muted">Unavailable</div>'}
@@ -187,7 +187,7 @@ const HERO_SLIDES=[{top:"Make Every Moment",script:"Sweeter",sub:"Premium cakes 
               </div>
               <span class="text-[10px] font-black text-white px-2.5 py-0.5 rounded-full shrink-0" style="background:${u.badgeBg};">${i.length} ${i.length===1?"Product":"Products"}</span>
             </div>
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2.5 sm:gap-3 items-stretch">
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-3 items-stretch">
               ${h}
             </div>
           </div>
@@ -361,7 +361,7 @@ const HERO_SLIDES=[{top:"Make Every Moment",script:"Sweeter",sub:"Premium cakes 
               </div>
               <div class="p-1 flex-1 flex flex-col justify-between mt-1 gap-1">
                 <div class="text-[10.5px] font-bold text-ink leading-tight line-clamp-1" title="${f.name}">${f.name}</div>
-                <div class="flex items-center justify-between pt-1 border-t border-blush-100 gap-1">
+                <div class="flex flex-wrap items-center justify-between pt-1 border-t border-blush-100 gap-1">
                   <span class="text-[10.5px] font-extrabold text-berry shrink-0 whitespace-nowrap">+${fmtETB(f.price)}</span>
                   ${g?`
                     <div class="flex items-center gap-1 shrink-0 bg-blush-50 rounded-full p-0.5 border border-blush-200" onclick="event.stopPropagation()">

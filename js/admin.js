@@ -90,7 +90,7 @@ const _adminUndoStack=[],_adminRedoStack=[],MAX_ADMIN_HISTORY=25;function captur
                   <span class="font-bold text-ink truncate">${i.cakeName}</span>
                   <span class="text-[9.5px] font-bold text-berry shrink-0">View Details &rarr;</span>
                 </div>
-                <div class="text-[10px] text-ink-muted truncate">${i.size} \u2022 ${i.flavor}</div>
+                <div class="text-[10px] text-ink-muted truncate">${i.size} \u2022 ${i.flavor}${i.dietary?` \u2022 ${i.dietary}`:""}</div>
                 ${i.inscription?`<div class="text-[10px] text-berry font-bold truncate">${getLuxurySvg("pen","w-3.5 h-3.5 inline-block mr-1")} "${i.inscription}"</div>`:""}
                 ${i.addons&&i.addons.length?`<div class="text-[9.5px] text-ink-muted truncate">${i.addons.join(", ")}</div>`:""}
               </div>
@@ -140,7 +140,7 @@ const _adminUndoStack=[],_adminRedoStack=[],MAX_ADMIN_HISTORY=25;function captur
             </div>
             <div class="min-w-0 flex-1 space-y-1">
               <div class="text-xs font-extrabold text-ink leading-snug">${e.cakeName}</div>
-              <div class="text-[10.5px] text-ink-muted font-semibold">${e.size||"Standard"} &bull; ${e.flavor||"Classic"}</div>
+              <div class="text-[10.5px] text-ink-muted font-semibold">${e.size||"Standard"} &bull; ${e.flavor||"Classic"}${e.dietary?` &bull; ${e.dietary}`:""}</div>
               ${e.inscription?`<div class="text-[10.5px] text-berry font-bold bg-white px-2 py-1 rounded-lg border border-blush-200 inline-block">\u270F\uFE0F "${e.inscription}"</div>`:""}
               ${e.notes||e.customNote?`<div class="text-[10px] text-ink-muted">Note: <span class="font-semibold text-ink">${e.notes||e.customNote}</span></div>`:""}
             </div>

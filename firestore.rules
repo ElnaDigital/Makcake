@@ -36,7 +36,7 @@ service cloud.firestore {
           'fulfillment', 'address', 'deliveryDate', 'timeSlot',
           'paymentPlan', 'paymentMethod', 'paymentRef', 'paymentStatus',
           'dueNow', 'balanceDue', 'receiptImg', 'receiptOmitted',
-          'cakeName', 'cakeImg', 'size', 'flavor', 'inscription',
+          'cakeName', 'cakeImg', 'size', 'flavor', 'dietary', 'inscription',
           'decorations', 'addons', 'total', 'isNewFlash',
           'createdAt', 'updatedAt', 'source', 'businessId', 'isDemo'
         ])

@@ -182,10 +182,17 @@ const FirebaseService = (function () {
     const activeOwnerEmail = (typeof DEFAULT_OWNER_EMAIL === 'string' && DEFAULT_OWNER_EMAIL)
       ? DEFAULT_OWNER_EMAIL.toLowerCase()
       : 'natnaelagizew27@gmail.com';
+    const dietaryLabel = sanitized.dietary ? String(sanitized.dietary).trim() : '';
+    const baseFlavor = sanitized.flavor ? String(sanitized.flavor).trim() : 'Standard';
+    const combinedFlavor = (dietaryLabel && !baseFlavor.includes(dietaryLabel))
+      ? `${baseFlavor} • ${dietaryLabel}`
+      : baseFlavor;
+    delete sanitized.dietary;
     const cleanOrder = {
       ...sanitized,
       id: orderNumber,
       firestoreDocId: docId,
+      flavor: combinedFlavor,
       businessId: (sanitized.businessId ? String(sanitized.businessId).toLowerCase() : activeOwnerEmail),
       isDemo: Boolean(sanitized.isDemo),
       createdAt: sanitized.createdAt || new Date().toISOString(),

@@ -49,14 +49,18 @@ const HERO_SLIDES=[{top:"Make Every Moment",script:"Sweeter",sub:"Premium cakes 
           </div>
         </article>
       `}function closeCakeDetailModal(){const e=document.getElementById("cake-detail-modal");e&&e.classList.add("hidden")}function openCakeDetailModal(e){const t=(state.cakes||[]).find(i=>i.id===e||String(i.id)===String(e));if(!t)return;let s=document.getElementById("cake-detail-modal");if(!s){const i=document.querySelector("#panel-customer > .phone-frame")||document.body;s=document.createElement("div"),s.id="cake-detail-modal",s.style.zIndex="80",s.className="hidden absolute inset-0 bg-black/65 backdrop-blur-xs flex items-center justify-center p-4 animate-fadeIn",s.onclick=l=>{l.target===s&&closeCakeDetailModal()},i.appendChild(s)}const r=(state.favorites||[]).includes(t.id),n=t.inStock!==!1,a=typeof SIZES<"u"&&Array.isArray(SIZES)?SIZES.map(i=>i.label).slice(0,4):[],o=typeof FLAVORS<"u"&&Array.isArray(FLAVORS)?FLAVORS.slice(0,5):[];s.innerHTML=`
-        <div class="w-full max-w-[360px] bg-white rounded-[26px] shadow-2xl border border-blush-200 overflow-hidden animate-scaleIn" onclick="event.stopPropagation()">
-          <div class="relative h-48 bg-blush-100">
-            <img src="${t.img||SVG_CAKE_FALLBACK}" alt="${t.name}" class="w-full h-full object-cover ${n?"":"grayscale opacity-70"}" onerror="this.onerror=null; this.src=SVG_CAKE_FALLBACK;" />
-            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 text-berry text-[10px] font-extrabold shadow-xs">${t.cat||"Artisanal Cake"}</span>
-            <button type="button" onclick="closeCakeDetailModal()" aria-label="Close Cake Detail" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/95 text-ink hover:text-berry flex items-center justify-center shadow-sm active:scale-90 cursor-pointer">
+        <div class="w-full max-w-[360px] bg-white rounded-[26px] shadow-2xl border border-blush-200 overflow-hidden animate-scaleIn max-h-[90vh] overflow-y-auto no-scrollbar" onclick="event.stopPropagation()">
+          <div class="flex items-center justify-between gap-2 px-4 pt-3.5 pb-2">
+            <span class="px-2.5 py-1 rounded-full bg-berry-soft text-berry text-[10px] font-extrabold">${t.cat||"Artisanal Cake"}</span>
+            <button type="button" onclick="closeCakeDetailModal()" aria-label="Close Cake Detail" class="w-8 h-8 rounded-full bg-blush-50 border border-blush-200 text-ink hover:text-berry flex items-center justify-center shadow-2xs active:scale-90 cursor-pointer shrink-0">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
             </button>
-            ${n?"":'<span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-full bg-ink/85 text-white text-[10px] font-black uppercase">Sold Out</span>'}
+          </div>
+          <div class="px-4">
+            <div class="relative mx-auto bg-blush-50 border border-blush-200/70 shadow-2xs" style="width: 100%; max-width: 240px; aspect-ratio: 1 / 1; border-radius: 20px; overflow: hidden;">
+              <img src="${t.img||SVG_CAKE_FALLBACK}" alt="${t.name}" class="w-full h-full object-cover ${n?"":"grayscale opacity-70"}" onerror="this.onerror=null; this.src=SVG_CAKE_FALLBACK;" />
+              ${n?"":'<span class="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-full bg-ink/85 text-white text-[10px] font-black uppercase">Sold Out</span>'}
+            </div>
           </div>
           <div class="p-4 space-y-3">
             <div class="flex items-start justify-between gap-2">
